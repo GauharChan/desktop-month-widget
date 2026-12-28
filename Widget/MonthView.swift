@@ -1,4 +1,5 @@
 import AppIntents
+import AppKit
 import SwiftUI
 import WidgetKit
 
@@ -114,7 +115,7 @@ struct MonthView: View {
             }
 
             Text("\(day.date.day)")
-                .font(.system(size: 13, weight: day.isToday ? .semibold : .medium))
+                .font(.system(size: 13, weight: day.isToday ? .bold : .medium))
                 .foregroundStyle(dayColor(day))
                 .monospacedDigit()
         }
@@ -124,20 +125,30 @@ struct MonthView: View {
     @ViewBuilder
     private var todayBadge: some View {
         if #available(macOS 15.0, *) {
-            Image(systemName: "circle.fill")
+            Image(nsImage: Self.todayCircleImage)
+                .resizable()
                 .widgetAccentedRenderingMode(.fullColor)
-                .font(.system(size: 24))
-                .foregroundStyle(.red)
+                .frame(width: 24, height: 24)
         } else {
-            Circle()
-                .fill(.red)
+            Image(nsImage: Self.todayCircleImage)
+                .resizable()
                 .frame(width: 24, height: 24)
         }
     }
 
+    private static let todayCircleImage: NSImage = {
+        let image = NSImage(size: NSSize(width: 48, height: 48), flipped: false) { rect in
+            NSColor(calibratedRed: 0.98, green: 0.23, blue: 0.19, alpha: 1).setFill()
+            NSBezierPath(ovalIn: rect).fill()
+            return true
+        }
+        image.isTemplate = false
+        return image
+    }()
+
     private func dayColor(_ day: MonthDayCell) -> Color {
         if day.isToday {
-            return .white
+            return Color(white: 0.08)
         }
         if !day.belongsToBrowsedMonth {
             return Color.primary.opacity(0.38)
