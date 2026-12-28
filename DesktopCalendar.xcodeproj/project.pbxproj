@@ -1,0 +1,550 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1APP0010000000000000001 /* DesktopCalendarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000101 /* DesktopCalendarApp.swift */; };
+		A1APP0010000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000102 /* ContentView.swift */; };
+		A1APP0010000000000000003 /* MonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000101 /* MonthGrid.swift */; };
+		A1APP0010000000000000004 /* MonthBrowsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000102 /* MonthBrowsing.swift */; };
+		A1APP0010000000000000005 /* MonthBrowseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000103 /* MonthBrowseStore.swift */; };
+		A1APP0010000000000000006 /* MonthNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000103 /* MonthNavigation.swift */; };
+		A1WID0010000000000000001 /* MonthWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000101 /* MonthWidgetBundle.swift */; };
+		A1WID0010000000000000002 /* MonthWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000102 /* MonthWidget.swift */; };
+		A1WID0010000000000000003 /* MonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000104 /* MonthView.swift */; };
+		A1WID0010000000000000004 /* MonthNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000103 /* MonthNavigation.swift */; };
+		A1WID0010000000000000005 /* MonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000101 /* MonthGrid.swift */; };
+		A1WID0010000000000000006 /* MonthBrowsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000102 /* MonthBrowsing.swift */; };
+		A1WID0010000000000000007 /* MonthBrowseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000103 /* MonthBrowseStore.swift */; };
+		A1WID0010000000000000008 /* MonthWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000201 /* MonthWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1TST0010000000000000001 /* MonthCalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1TST0010000000000000101 /* MonthCalendarTests.swift */; };
+		A1TST0010000000000000002 /* MonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000101 /* MonthGrid.swift */; };
+		A1TST0010000000000000003 /* MonthBrowsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000102 /* MonthBrowsing.swift */; };
+		A1TST0010000000000000004 /* MonthBrowseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000103 /* MonthBrowseStore.swift */; };
+		A1APP0010000000000000007 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000301 /* WidgetKit.framework */; };
+		A1APP0010000000000000008 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000302 /* SwiftUI.framework */; };
+		A1APP0010000000000000009 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000303 /* AppIntents.framework */; };
+		A1WID0010000000000000009 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000301 /* WidgetKit.framework */; };
+		A1WID0010000000000000010 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000302 /* SwiftUI.framework */; };
+		A1WID0010000000000000011 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000303 /* AppIntents.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1APP0010000000000000401 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1PRJ0010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1WID0010000000000000200;
+			remoteInfo = MonthWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1APP0010000000000000501 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1WID0010000000000000008 /* MonthWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A1APP0010000000000000201 /* 桌面月历.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "桌面月历.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1WID0010000000000000201 /* MonthWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MonthWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1TST0010000000000000201 /* MonthCalendarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MonthCalendarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1APP0010000000000000101 /* DesktopCalendarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopCalendarApp.swift; sourceTree = "<group>"; };
+		A1APP0010000000000000102 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1APP0010000000000000103 /* DesktopCalendar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DesktopCalendar.entitlements; sourceTree = "<group>"; };
+		A1CAL0010000000000000101 /* MonthGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthGrid.swift; sourceTree = "<group>"; };
+		A1CAL0010000000000000102 /* MonthBrowsing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthBrowsing.swift; sourceTree = "<group>"; };
+		A1CAL0010000000000000103 /* MonthBrowseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthBrowseStore.swift; sourceTree = "<group>"; };
+		A1WID0010000000000000101 /* MonthWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthWidgetBundle.swift; sourceTree = "<group>"; };
+		A1WID0010000000000000102 /* MonthWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthWidget.swift; sourceTree = "<group>"; };
+		A1WID0010000000000000103 /* MonthNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthNavigation.swift; sourceTree = "<group>"; };
+		A1WID0010000000000000104 /* MonthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthView.swift; sourceTree = "<group>"; };
+		A1WID0010000000000000105 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1WID0010000000000000106 /* MonthWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MonthWidget.entitlements; sourceTree = "<group>"; };
+		A1TST0010000000000000101 /* MonthCalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthCalendarTests.swift; sourceTree = "<group>"; };
+		A1APP0010000000000000301 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		A1APP0010000000000000302 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		A1APP0010000000000000303 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1APP0010000000000000601 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1APP0010000000000000007 /* WidgetKit.framework in Frameworks */,
+				A1APP0010000000000000008 /* SwiftUI.framework in Frameworks */,
+				A1APP0010000000000000009 /* AppIntents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1WID0010000000000000601 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1WID0010000000000000009 /* WidgetKit.framework in Frameworks */,
+				A1WID0010000000000000010 /* SwiftUI.framework in Frameworks */,
+				A1WID0010000000000000011 /* AppIntents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1TST0010000000000000601 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1PRJ0010000000000000100 = {
+			isa = PBXGroup;
+			children = (
+				A1PRJ0010000000000000101 /* App */,
+				A1PRJ0010000000000000102 /* Widget */,
+				A1PRJ0010000000000000103 /* Calendar */,
+				A1PRJ0010000000000000104 /* Tests */,
+				A1PRJ0010000000000000105 /* Frameworks */,
+				A1PRJ0010000000000000106 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1PRJ0010000000000000101 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A1APP0010000000000000101 /* DesktopCalendarApp.swift */,
+				A1APP0010000000000000102 /* ContentView.swift */,
+				A1APP0010000000000000103 /* DesktopCalendar.entitlements */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A1PRJ0010000000000000102 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				A1WID0010000000000000101 /* MonthWidgetBundle.swift */,
+				A1WID0010000000000000102 /* MonthWidget.swift */,
+				A1WID0010000000000000104 /* MonthView.swift */,
+				A1WID0010000000000000103 /* MonthNavigation.swift */,
+				A1WID0010000000000000105 /* Info.plist */,
+				A1WID0010000000000000106 /* MonthWidget.entitlements */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		A1PRJ0010000000000000103 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				A1CAL0010000000000000101 /* MonthGrid.swift */,
+				A1CAL0010000000000000102 /* MonthBrowsing.swift */,
+				A1CAL0010000000000000103 /* MonthBrowseStore.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		A1PRJ0010000000000000104 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				A1TST0010000000000000101 /* MonthCalendarTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		A1PRJ0010000000000000105 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A1APP0010000000000000301 /* WidgetKit.framework */,
+				A1APP0010000000000000302 /* SwiftUI.framework */,
+				A1APP0010000000000000303 /* AppIntents.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A1PRJ0010000000000000106 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1APP0010000000000000201 /* 桌面月历.app */,
+				A1WID0010000000000000201 /* MonthWidget.appex */,
+				A1TST0010000000000000201 /* MonthCalendarTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1APP0010000000000000200 /* DesktopCalendar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1APP0010000000000000700 /* Build configuration list for PBXNativeTarget "DesktopCalendar" */;
+			buildPhases = (
+				A1APP0010000000000000801 /* Sources */,
+				A1APP0010000000000000601 /* Frameworks */,
+				A1APP0010000000000000501 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1APP0010000000000000901 /* PBXTargetDependency */,
+			);
+			name = DesktopCalendar;
+			productName = "桌面月历";
+			productReference = A1APP0010000000000000201 /* 桌面月历.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1WID0010000000000000200 /* MonthWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1WID0010000000000000700 /* Build configuration list for PBXNativeTarget "MonthWidget" */;
+			buildPhases = (
+				A1WID0010000000000000801 /* Sources */,
+				A1WID0010000000000000601 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MonthWidget;
+			productName = MonthWidget;
+			productReference = A1WID0010000000000000201 /* MonthWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A1TST0010000000000000200 /* MonthCalendarTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1TST0010000000000000700 /* Build configuration list for PBXNativeTarget "MonthCalendarTests" */;
+			buildPhases = (
+				A1TST0010000000000000801 /* Sources */,
+				A1TST0010000000000000601 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MonthCalendarTests;
+			productName = MonthCalendarTests;
+			productReference = A1TST0010000000000000201 /* MonthCalendarTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1PRJ0010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A1APP0010000000000000200 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					A1TST0010000000000000200 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					A1WID0010000000000000200 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+				};
+			};
+			buildConfigurationList = A1PRJ0010000000000000700 /* Build configuration list for PBXProject "DesktopCalendar" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = A1PRJ0010000000000000100;
+			productRefGroup = A1PRJ0010000000000000106 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1APP0010000000000000200 /* DesktopCalendar */,
+				A1WID0010000000000000200 /* MonthWidget */,
+				A1TST0010000000000000200 /* MonthCalendarTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1APP0010000000000000801 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1APP0010000000000000001 /* DesktopCalendarApp.swift in Sources */,
+				A1APP0010000000000000002 /* ContentView.swift in Sources */,
+				A1APP0010000000000000003 /* MonthGrid.swift in Sources */,
+				A1APP0010000000000000004 /* MonthBrowsing.swift in Sources */,
+				A1APP0010000000000000005 /* MonthBrowseStore.swift in Sources */,
+				A1APP0010000000000000006 /* MonthNavigation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1WID0010000000000000801 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1WID0010000000000000001 /* MonthWidgetBundle.swift in Sources */,
+				A1WID0010000000000000002 /* MonthWidget.swift in Sources */,
+				A1WID0010000000000000003 /* MonthView.swift in Sources */,
+				A1WID0010000000000000004 /* MonthNavigation.swift in Sources */,
+				A1WID0010000000000000005 /* MonthGrid.swift in Sources */,
+				A1WID0010000000000000006 /* MonthBrowsing.swift in Sources */,
+				A1WID0010000000000000007 /* MonthBrowseStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1TST0010000000000000801 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1TST0010000000000000001 /* MonthCalendarTests.swift in Sources */,
+				A1TST0010000000000000002 /* MonthGrid.swift in Sources */,
+				A1TST0010000000000000003 /* MonthBrowsing.swift in Sources */,
+				A1TST0010000000000000004 /* MonthBrowseStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1APP0010000000000000901 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1WID0010000000000000200 /* MonthWidget */;
+			targetProxy = A1APP0010000000000000401 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1PRJ0010000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1PRJ0010000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A1APP0010000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/DesktopCalendar.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "桌面月历";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gauhar.DesktopCalendar;
+				PRODUCT_MODULE_NAME = DesktopCalendar;
+				PRODUCT_NAME = "桌面月历";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		A1APP0010000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/DesktopCalendar.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "桌面月历";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gauhar.DesktopCalendar;
+				PRODUCT_MODULE_NAME = DesktopCalendar;
+				PRODUCT_NAME = "桌面月历";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		A1WID0010000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/MonthWidget.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "桌面月历";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gauhar.DesktopCalendar.MonthWidget;
+				PRODUCT_NAME = MonthWidget;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		A1WID0010000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/MonthWidget.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "桌面月历";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gauhar.DesktopCalendar.MonthWidget;
+				PRODUCT_NAME = MonthWidget;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		A1TST0010000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gauhar.DesktopCalendar.MonthCalendarTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		A1TST0010000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gauhar.DesktopCalendar.MonthCalendarTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1PRJ0010000000000000700 /* Build configuration list for PBXProject "DesktopCalendar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1PRJ0010000000000000701 /* Debug */,
+				A1PRJ0010000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1APP0010000000000000700 /* Build configuration list for PBXNativeTarget "DesktopCalendar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1APP0010000000000000701 /* Debug */,
+				A1APP0010000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1WID0010000000000000700 /* Build configuration list for PBXNativeTarget "MonthWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1WID0010000000000000701 /* Debug */,
+				A1WID0010000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1TST0010000000000000700 /* Build configuration list for PBXNativeTarget "MonthCalendarTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1TST0010000000000000701 /* Debug */,
+				A1TST0010000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1PRJ0010000000000000001 /* Project object */;
+}
