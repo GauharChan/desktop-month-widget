@@ -5,7 +5,7 @@ struct DesktopCalendarApp: App {
     @StateObject private var access = CalendarAccess()
 
     var body: some Scene {
-        WindowGroup("桌面月历") {
+        WindowGroup("日历小组件") {
             ContentView(access: access)
         }
         .windowResizability(.contentSize)

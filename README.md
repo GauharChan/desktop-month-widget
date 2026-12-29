@@ -1,4 +1,4 @@
-# 桌面月历
+# 日历小组件
 
 本机自用的 macOS 大号桌面小组件。它使用系统液态玻璃背景显示月历，可在小组件里直接翻月，并只读同步系统「日历」中的日程和「提醒事项」中未完成、且带截止日期的提醒。它不修改系统日历。
 
@@ -13,8 +13,8 @@
 
 ```bash
 xcodebuild -project DesktopCalendar.xcodeproj -scheme DesktopCalendar -configuration Release -destination 'platform=macOS,arch=arm64' -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- build
-rm -rf "build/桌面月历.app"
-ditto "build/DerivedData/Build/Products/Release/桌面月历.app" "build/桌面月历.app"
+rm -rf "build/日历小组件.app"
+ditto "build/DerivedData/Build/Products/Release/日历小组件.app" "build/日历小组件.app"
 ```
 
 运行单元测试：
@@ -24,12 +24,29 @@ xcodebuild -project DesktopCalendar.xcodeproj -scheme DesktopCalendar -destinati
 xcrun xctest build/DerivedData/Build/Products/Debug/MonthCalendarTests.xctest
 ```
 
+## 分发给其他人
+
+当前安装包未做 Apple 公证。生成拖动安装窗口的 DMG：
+
+```bash
+# 先按上面的步骤完成 Release 构建
+packaging/make-dmg.sh
+```
+
+脚本会写入浅色背景、产品名、红色拖动箭头、左侧应用、右侧「应用程序」，并隐藏安装说明。输出文件是 `build/日历小组件.dmg`。
+
+对方安装：
+
+1. 打开 `日历小组件.dmg`，把应用拖到「应用程序」。
+2. 启动应用。若系统提示无法验证开发者，到「系统设置 › 隐私与安全性」点击「仍要打开」。
+3. 允许访问日历和提醒事项，再添加大号小组件。
+
 ## 添加小组件
 
-1. 打开 `build/桌面月历.app` 一次。安装后必须先启动配套应用，小组件才会出现在列表里。
+1. 打开 `build/日历小组件.app` 一次。安装后必须先启动配套应用，小组件才会出现在列表里。
 2. 按系统提示允许访问日历和提醒事项。若之前拒绝过，可在配套应用里再次请求，或打开系统设置。
 3. 按住 Control 键点按墙纸，选择「编辑小组件」。
-4. 搜索「桌面月历」，添加大号小组件。
+4. 搜索「日历小组件」，添加大号小组件。
 5. 添加完成后可以退出配套应用。之后直接在桌面操作。配套应用会把已授权读到的日程和提醒同步给小组件。配套应用退出后，小组件继续显示上次同步的内容；系统日历有变化时，重新打开配套应用即可更新。
 
 ## 操作
@@ -39,7 +56,7 @@ xcrun xctest build/DerivedData/Build/Products/Debug/MonthCalendarTests.xctest
 - 点某一天：选中该日。非今天会显示白色圆环；今天仍用红色实心圆。
 - 当天有日程或到期提醒时，日期数字下方显示圆点。选中日有内容时，月历下方列出当天条目；没有内容时只保留选中效果。
 - 这些操作都留在小组件里，不会打开窗口。
-- 桌面和通知中心里的多份「桌面月历」共用同一个浏览月和选中日。
+- 桌面和通知中心里的多份「日历小组件」共用同一个浏览月和选中日。
 - 翻到其他月份后，当天会保留该浏览月；到了下一个本地日期，小组件回到本月，并清除选中日。系统调度可能让画面稍晚更新。
 
 ## 验收

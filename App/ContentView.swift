@@ -6,7 +6,7 @@ struct ContentView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("桌面月历")
+            Text("日历小组件")
                 .font(.title.weight(.semibold))
 
             Text("这是配套说明窗口。月历显示在桌面小组件里，会读取系统日历和提醒事项，但不修改它们。这个窗口不用一直开着。")
@@ -17,7 +17,7 @@ struct ContentView: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 instruction("1", "按住 Control 键点按墙纸，选择「编辑小组件」。")
-                instruction("2", "搜索「桌面月历」，添加大号小组件。")
+                instruction("2", "搜索「日历小组件」，添加大号小组件。")
                 instruction("3", "点左右箭头翻月。点年月标题回到本月。")
                 instruction("4", "有日程或提醒的日期下方会有圆点。点某一天可选中；非今天会显示白色圆环。有内容时，月历下方列出当天条目。")
                 instruction("5", "添加并授权完成后可以退出本应用。之后直接在桌面操作。")

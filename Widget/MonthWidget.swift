@@ -75,7 +75,7 @@ struct MonthWidget: Widget {
         StaticConfiguration(kind: MonthNavigation.widgetKind, provider: MonthProvider()) { entry in
             MonthView(entry: entry)
         }
-        .configurationDisplayName("桌面月历")
+        .configurationDisplayName("日历小组件")
         .description("在桌面查看月历、翻月，并查看当天日程和提醒。")
         .supportedFamilies([.systemLarge])
         .containerBackgroundRemovable(true)
