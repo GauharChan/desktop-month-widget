@@ -28,26 +28,35 @@ enum AgendaSnapshotStore {
         #endif
     }
 
-    static func fileURL(fileManager: FileManager = .default) -> URL {
-        directoryURL(fileManager: fileManager).appendingPathComponent(fileName)
+    static func fileURL(fileManager: FileManager = .default, directory: URL? = nil) -> URL {
+        (directory ?? directoryURL(fileManager: fileManager)).appendingPathComponent(fileName)
     }
 
     static func save(
         _ snapshot: AgendaSnapshot,
-        fileManager: FileManager = .default
+        fileManager: FileManager = .default,
+        directory: URL? = nil
     ) throws {
-        let directory = directoryURL(fileManager: fileManager)
+        let directory = directory ?? directoryURL(fileManager: fileManager)
         try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
         let data = try JSONEncoder().encode(snapshot)
-        try data.write(to: fileURL(fileManager: fileManager), options: .atomic)
+        try data.write(to: fileURL(fileManager: fileManager, directory: directory), options: .atomic)
     }
 
-    static func load(fileManager: FileManager = .default) -> AgendaSnapshot? {
-        let url = fileURL(fileManager: fileManager)
+    static func load(fileManager: FileManager = .default, directory: URL? = nil) -> AgendaSnapshot? {
+        let url = fileURL(fileManager: fileManager, directory: directory)
         guard let data = try? Data(contentsOf: url) else {
             return nil
         }
         return try? JSONDecoder().decode(AgendaSnapshot.self, from: data)
+    }
+
+    static func clear(fileManager: FileManager = .default, directory: URL? = nil) throws {
+        let url = fileURL(fileManager: fileManager, directory: directory)
+        guard fileManager.fileExists(atPath: url.path) else {
+            return
+        }
+        try fileManager.removeItem(at: url)
     }
 }
 

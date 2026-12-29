@@ -3,15 +3,24 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var access: CalendarAccess
+    @State private var otherAppCopies: [URL] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("日历小组件")
                 .font(.title.weight(.semibold))
 
+            Text("版本 \(appVersion)")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+
             Text("这是配套说明窗口。月历显示在桌面小组件里，会读取系统日历和提醒事项，但不修改它们。这个窗口不用一直开着。")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+
+            if !otherAppCopies.isEmpty {
+                duplicateInstallSection
+            }
 
             permissionSection
 
@@ -31,12 +40,34 @@ struct ContentView: View {
         .padding(28)
         .frame(width: 460, alignment: .leading)
         .task {
+            refreshOtherAppCopies()
             access.refreshStatus()
             await access.requestAccess()
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            refreshOtherAppCopies()
             Task { await access.refreshAgenda() }
         }
+    }
+
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
+    }
+
+    private var duplicateInstallSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("发现另一份相同的应用。请先删掉旧的「桌面月历」或其他重复副本，只保留「应用程序」里的「日历小组件」，否则桌面小组件可能仍指向旧应用。")
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Button("在访达中显示重复应用") {
+                NSWorkspace.shared.activateFileViewerSelecting(otherAppCopies)
+            }
+        }
+    }
+
+    private func refreshOtherAppCopies() {
+        otherAppCopies = InstalledAppCopies.others()
     }
 
     private var permissionSection: some View {

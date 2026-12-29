@@ -390,6 +390,32 @@ final class MonthCalendarTests: XCTestCase {
         XCTAssertEqual(grouped[CivilDate(year: 2026, month: 12, day: 30)]?.map(\.title), ["交房租"])
     }
 
+    func testClearRemovesSavedAgendaSnapshot() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AgendaSnapshotClearTests.\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let snapshot = AgendaSnapshot(
+            generatedAt: date(2026, 12, 29, 10, 0),
+            events: [
+                AgendaEvent(
+                    title: "站会",
+                    start: date(2026, 12, 29, 9, 0),
+                    end: date(2026, 12, 29, 9, 30),
+                    isAllDay: false
+                )
+            ],
+            reminders: []
+        )
+
+        try AgendaSnapshotStore.save(snapshot, directory: directory)
+        XCTAssertEqual(AgendaSnapshotStore.load(directory: directory), snapshot)
+
+        try AgendaSnapshotStore.clear(directory: directory)
+        XCTAssertNil(AgendaSnapshotStore.load(directory: directory))
+    }
+
     private func date(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: Int = 0) -> Date {
         var components = DateComponents()
         components.calendar = calendar

@@ -3,11 +3,11 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="$ROOT/build/日历小组件.app"
-DMG="$ROOT/build/日历小组件.dmg"
 VOLNAME="日历小组件"
 STAGE="$ROOT/build/dmg-stage"
 RW_DMG="$ROOT/build/日历小组件-rw.dmg"
 MOUNT=""
+DMG=""
 
 cleanup() {
   if [[ -n "$MOUNT" && -d "$MOUNT" ]]; then
@@ -21,6 +21,13 @@ if [[ ! -d "$APP" ]]; then
   echo "找不到 $APP，请先完成 Release 构建。" >&2
   exit 1
 fi
+
+VERSION="$(defaults read "$APP/Contents/Info" CFBundleShortVersionString)"
+if [[ -z "$VERSION" ]]; then
+  echo "无法读取应用版本号。" >&2
+  exit 1
+fi
+DMG="$ROOT/build/日历小组件-${VERSION}.dmg"
 
 if [[ -f "$ROOT/packaging/dmg-background-pearl.jpg" ]]; then
   swift "$ROOT/packaging/render-background.swift" "$ROOT/packaging/dmg-background.png" "$ROOT"
@@ -37,9 +44,18 @@ if [[ ! -f "$ROOT/packaging/VolumeIcon.icns" ]]; then
   exit 1
 fi
 
-if hdiutil info | grep -q "/Volumes/$VOLNAME"; then
-  hdiutil detach "/Volumes/$VOLNAME" -quiet -force || true
-fi
+detach_volume() {
+  local volume_path="$1"
+  if [[ -d "$volume_path" ]]; then
+    hdiutil detach "$volume_path" -quiet -force || true
+  fi
+}
+
+detach_volume "/Volumes/$VOLNAME"
+setopt local_options null_glob
+for volume_path in /Volumes/"$VOLNAME" *; do
+  detach_volume "$volume_path"
+done
 
 rm -rf "$STAGE" "$RW_DMG" "$DMG"
 mkdir -p "$STAGE"
@@ -57,7 +73,7 @@ hdiutil create \
   "$RW_DMG" >/dev/null
 
 ATTACH_OUT="$(hdiutil attach -readwrite -noverify -noautoopen "$RW_DMG")"
-MOUNT="$(echo "$ATTACH_OUT" | awk '/\/Volumes\//{print $NF; exit}')"
+MOUNT="$(echo "$ATTACH_OUT" | sed -n 's|.*\(/Volumes/.*\)|\1|p' | tail -n 1)"
 if [[ -z "$MOUNT" || ! -d "$MOUNT" ]]; then
   echo "挂载临时磁盘失败" >&2
   echo "$ATTACH_OUT" >&2

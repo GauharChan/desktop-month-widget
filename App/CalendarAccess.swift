@@ -56,6 +56,7 @@ final class CalendarAccess: ObservableObject {
     func refreshAgenda() async {
         refreshStatus()
         guard eventsGranted || remindersGranted else {
+            try? AgendaSnapshotStore.clear()
             reloadWidgets()
             return
         }
