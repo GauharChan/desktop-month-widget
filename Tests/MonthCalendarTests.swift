@@ -161,4 +161,244 @@ final class MonthCalendarTests: XCTestCase {
             DateComponents(hour: 0, minute: 0, second: 0)
         )
     }
+
+    func testDaysWithEventsOrDueRemindersAreMarked() {
+        let grouped = DayAgenda.itemsByDay(
+            events: [
+                AgendaEvent(
+                    title: "站会",
+                    start: date(2026, 12, 28, 9, 0),
+                    end: date(2026, 12, 28, 9, 30),
+                    isAllDay: false
+                )
+            ],
+            reminders: [
+                AgendaReminder(
+                    title: "交房租",
+                    dueDate: DateComponents(year: 2026, month: 12, day: 30),
+                    isCompleted: false
+                )
+            ],
+            calendar: calendar
+        )
+
+        XCTAssertEqual(grouped[CivilDate(year: 2026, month: 12, day: 28)]?.map(\.title), ["站会"])
+        XCTAssertEqual(grouped[CivilDate(year: 2026, month: 12, day: 30)]?.map(\.title), ["交房租"])
+        XCTAssertNil(grouped[CivilDate(year: 2026, month: 12, day: 29)])
+    }
+
+    func testAllDayAndOvernightEventsCoverEachSpannedDay() {
+        let grouped = DayAgenda.itemsByDay(
+            events: [
+                AgendaEvent(
+                    title: "假期",
+                    start: date(2026, 12, 24),
+                    end: date(2026, 12, 26),
+                    isAllDay: true
+                ),
+                AgendaEvent(
+                    title: "跨夜值班",
+                    start: date(2026, 12, 28, 22, 0),
+                    end: date(2026, 12, 29, 2, 0),
+                    isAllDay: false
+                )
+            ],
+            reminders: [],
+            calendar: calendar
+        )
+
+        XCTAssertEqual(grouped[CivilDate(year: 2026, month: 12, day: 24)]?.map(\.title), ["假期"])
+        XCTAssertEqual(grouped[CivilDate(year: 2026, month: 12, day: 25)]?.map(\.title), ["假期"])
+        XCTAssertNil(grouped[CivilDate(year: 2026, month: 12, day: 26)])
+        XCTAssertEqual(grouped[CivilDate(year: 2026, month: 12, day: 28)]?.map(\.title), ["跨夜值班"])
+        XCTAssertEqual(grouped[CivilDate(year: 2026, month: 12, day: 29)]?.map(\.title), ["跨夜值班"])
+    }
+
+    func testCompletedAndUndatedRemindersDoNotCreateDots() {
+        let grouped = DayAgenda.itemsByDay(
+            events: [],
+            reminders: [
+                AgendaReminder(
+                    title: "已完成",
+                    dueDate: DateComponents(year: 2026, month: 12, day: 28),
+                    isCompleted: true
+                ),
+                AgendaReminder(
+                    title: "无日期",
+                    dueDate: nil,
+                    isCompleted: false
+                )
+            ],
+            calendar: calendar
+        )
+
+        XCTAssertTrue(grouped.isEmpty)
+    }
+
+    func testSelectionStoreRoundTrip() {
+        let suite = "DesktopCalendarSelectionTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        let store = DaySelectionStore(defaults: defaults)
+        let session = DaySelectionSession(
+            date: CivilDate(year: 2026, month: 12, day: 30),
+            operatedOn: today
+        )
+
+        store.save(session)
+        XCTAssertEqual(DaySelectionStore(defaults: defaults).load(), session)
+
+        store.save(nil)
+        XCTAssertNil(store.load())
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    func testSelectionClearsWhenLeavingVisibleGridOrReturningHome() {
+        let suite = "DesktopCalendarNavigationTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        let browseStore = MonthBrowseStore(defaults: defaults)
+        let selectionStore = DaySelectionStore(defaults: defaults)
+        let now = date(2026, 12, 28, 15, 45)
+
+        MonthNavigation.select(
+            CivilDate(year: 2026, month: 11, day: 29),
+            now: now,
+            calendar: calendar,
+            selectionStore: selectionStore
+        )
+        MonthNavigation.shift(
+            by: 1,
+            now: now,
+            calendar: calendar,
+            store: browseStore,
+            selectionStore: selectionStore
+        )
+
+        let januaryWeeks = DesktopMonthCalendar.grid(
+            browsed: BrowsedMonth(year: 2027, month: 1),
+            today: today,
+            calendar: calendar
+        )
+        XCTAssertNil(
+            MonthNavigation.displayedSelection(
+                today: today,
+                weeks: januaryWeeks,
+                selectionStore: selectionStore
+            )
+        )
+
+        MonthNavigation.select(
+            CivilDate(year: 2026, month: 12, day: 30),
+            now: now,
+            calendar: calendar,
+            selectionStore: selectionStore
+        )
+        MonthNavigation.returnToCurrentMonth(store: browseStore, selectionStore: selectionStore)
+        XCTAssertNil(selectionStore.load())
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    func testSelectionStaysWhenShiftedMonthStillShowsTheDay() {
+        let suite = "DesktopCalendarKeepSelectionTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        let browseStore = MonthBrowseStore(defaults: defaults)
+        let selectionStore = DaySelectionStore(defaults: defaults)
+        let now = date(2026, 12, 28, 15, 45)
+        let selected = CivilDate(year: 2027, month: 1, day: 1)
+
+        MonthNavigation.select(selected, now: now, calendar: calendar, selectionStore: selectionStore)
+        MonthNavigation.shift(
+            by: 1,
+            now: now,
+            calendar: calendar,
+            store: browseStore,
+            selectionStore: selectionStore
+        )
+
+        let januaryWeeks = DesktopMonthCalendar.grid(
+            browsed: BrowsedMonth(year: 2027, month: 1),
+            today: today,
+            calendar: calendar
+        )
+        XCTAssertEqual(
+            MonthNavigation.displayedSelection(
+                today: today,
+                weeks: januaryWeeks,
+                selectionStore: selectionStore
+            ),
+            selected
+        )
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    func testSelectionClearsOnTheNextLocalDay() {
+        let weeks = DesktopMonthCalendar.grid(
+            browsed: BrowsedMonth(year: 2026, month: 12),
+            today: today,
+            calendar: calendar
+        )
+        let session = DaySelectionSession(
+            date: CivilDate(year: 2026, month: 12, day: 30),
+            operatedOn: today
+        )
+
+        XCTAssertEqual(
+            DaySelection.displayed(session: session, today: today, weeks: weeks),
+            CivilDate(year: 2026, month: 12, day: 30)
+        )
+        XCTAssertNil(
+            DaySelection.displayed(
+                session: session,
+                today: CivilDate(year: 2026, month: 12, day: 29),
+                weeks: weeks
+            )
+        )
+    }
+
+    func testAgendaSnapshotRoundTripKeepsEventsAndReminders() throws {
+        let snapshot = AgendaSnapshot(
+            generatedAt: date(2026, 12, 29, 10, 0),
+            events: [
+                AgendaEvent(
+                    title: "元旦",
+                    start: date(2027, 1, 1),
+                    end: date(2027, 1, 2),
+                    isAllDay: true
+                )
+            ],
+            reminders: [
+                AgendaReminder(
+                    title: "交房租",
+                    dueDate: DateComponents(year: 2026, month: 12, day: 30),
+                    isCompleted: false
+                )
+            ]
+        )
+
+        let data = try JSONEncoder().encode(snapshot)
+        let decoded = try JSONDecoder().decode(AgendaSnapshot.self, from: data)
+        XCTAssertEqual(decoded, snapshot)
+
+        let grouped = DayAgenda.itemsByDay(
+            events: decoded.events,
+            reminders: decoded.reminders,
+            calendar: calendar
+        )
+        XCTAssertEqual(grouped[CivilDate(year: 2027, month: 1, day: 1)]?.map(\.title), ["元旦"])
+        XCTAssertEqual(grouped[CivilDate(year: 2026, month: 12, day: 30)]?.map(\.title), ["交房租"])
+    }
+
+    private func date(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: Int = 0) -> Date {
+        var components = DateComponents()
+        components.calendar = calendar
+        components.timeZone = shanghai
+        components.year = year
+        components.month = month
+        components.day = day
+        components.hour = hour
+        components.minute = minute
+        return components.date!
+    }
 }

@@ -4,6 +4,10 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>桌面月历</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>桌面月历需要读取日历，以便在小组件中显示日程圆点和当天内容。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>桌面月历需要读取提醒事项，以便在小组件中显示到期提醒。</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>

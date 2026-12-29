@@ -13,6 +13,12 @@
 		A1APP0010000000000000004 /* MonthBrowsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000102 /* MonthBrowsing.swift */; };
 		A1APP0010000000000000005 /* MonthBrowseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000103 /* MonthBrowseStore.swift */; };
 		A1APP0010000000000000006 /* MonthNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000103 /* MonthNavigation.swift */; };
+		A1APP0010000000000000010 /* CalendarAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000104 /* CalendarAccess.swift */; };
+		A1APP0010000000000000011 /* DayAgenda.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000104 /* DayAgenda.swift */; };
+		A1APP0010000000000000012 /* DaySelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000105 /* DaySelectionStore.swift */; };
+		A1APP0010000000000000013 /* EventKitAgendaLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000106 /* EventKitAgendaLoader.swift */; };
+		A1APP0010000000000000015 /* AgendaSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000107 /* AgendaSnapshotStore.swift */; };
+		A1APP0010000000000000014 /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000304 /* EventKit.framework */; };
 		A1WID0010000000000000001 /* MonthWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000101 /* MonthWidgetBundle.swift */; };
 		A1WID0010000000000000002 /* MonthWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000102 /* MonthWidget.swift */; };
 		A1WID0010000000000000003 /* MonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000104 /* MonthView.swift */; };
@@ -20,11 +26,21 @@
 		A1WID0010000000000000005 /* MonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000101 /* MonthGrid.swift */; };
 		A1WID0010000000000000006 /* MonthBrowsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000102 /* MonthBrowsing.swift */; };
 		A1WID0010000000000000007 /* MonthBrowseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000103 /* MonthBrowseStore.swift */; };
+		A1WID0010000000000000012 /* DayAgenda.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000104 /* DayAgenda.swift */; };
+		A1WID0010000000000000013 /* DaySelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000105 /* DaySelectionStore.swift */; };
+		A1WID0010000000000000014 /* EventKitAgendaLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000106 /* EventKitAgendaLoader.swift */; };
+		A1WID0010000000000000016 /* AgendaSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000107 /* AgendaSnapshotStore.swift */; };
+		A1WID0010000000000000015 /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000304 /* EventKit.framework */; };
 		A1WID0010000000000000008 /* MonthWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000201 /* MonthWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A1TST0010000000000000001 /* MonthCalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1TST0010000000000000101 /* MonthCalendarTests.swift */; };
 		A1TST0010000000000000002 /* MonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000101 /* MonthGrid.swift */; };
 		A1TST0010000000000000003 /* MonthBrowsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000102 /* MonthBrowsing.swift */; };
 		A1TST0010000000000000004 /* MonthBrowseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000103 /* MonthBrowseStore.swift */; };
+		A1TST0010000000000000005 /* DayAgenda.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000104 /* DayAgenda.swift */; };
+		A1TST0010000000000000009 /* AgendaSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000107 /* AgendaSnapshotStore.swift */; };
+		A1TST0010000000000000006 /* DaySelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CAL0010000000000000105 /* DaySelectionStore.swift */; };
+		A1TST0010000000000000007 /* MonthNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1WID0010000000000000103 /* MonthNavigation.swift */; };
+		A1TST0010000000000000008 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000303 /* AppIntents.framework */; };
 		A1APP0010000000000000007 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000301 /* WidgetKit.framework */; };
 		A1APP0010000000000000008 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000302 /* SwiftUI.framework */; };
 		A1APP0010000000000000009 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1APP0010000000000000303 /* AppIntents.framework */; };
@@ -63,10 +79,15 @@
 		A1TST0010000000000000201 /* MonthCalendarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MonthCalendarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1APP0010000000000000101 /* DesktopCalendarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopCalendarApp.swift; sourceTree = "<group>"; };
 		A1APP0010000000000000102 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1APP0010000000000000104 /* CalendarAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarAccess.swift; sourceTree = "<group>"; };
 		A1APP0010000000000000103 /* DesktopCalendar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DesktopCalendar.entitlements; sourceTree = "<group>"; };
 		A1CAL0010000000000000101 /* MonthGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthGrid.swift; sourceTree = "<group>"; };
 		A1CAL0010000000000000102 /* MonthBrowsing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthBrowsing.swift; sourceTree = "<group>"; };
 		A1CAL0010000000000000103 /* MonthBrowseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthBrowseStore.swift; sourceTree = "<group>"; };
+		A1CAL0010000000000000104 /* DayAgenda.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayAgenda.swift; sourceTree = "<group>"; };
+		A1CAL0010000000000000105 /* DaySelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaySelectionStore.swift; sourceTree = "<group>"; };
+		A1CAL0010000000000000106 /* EventKitAgendaLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKitAgendaLoader.swift; sourceTree = "<group>"; };
+		A1CAL0010000000000000107 /* AgendaSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaSnapshotStore.swift; sourceTree = "<group>"; };
 		A1WID0010000000000000101 /* MonthWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthWidgetBundle.swift; sourceTree = "<group>"; };
 		A1WID0010000000000000102 /* MonthWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthWidget.swift; sourceTree = "<group>"; };
 		A1WID0010000000000000103 /* MonthNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthNavigation.swift; sourceTree = "<group>"; };
@@ -77,6 +98,7 @@
 		A1APP0010000000000000301 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		A1APP0010000000000000302 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		A1APP0010000000000000303 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
+		A1APP0010000000000000304 /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +109,7 @@
 				A1APP0010000000000000007 /* WidgetKit.framework in Frameworks */,
 				A1APP0010000000000000008 /* SwiftUI.framework in Frameworks */,
 				A1APP0010000000000000009 /* AppIntents.framework in Frameworks */,
+				A1APP0010000000000000014 /* EventKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -97,6 +120,7 @@
 				A1WID0010000000000000009 /* WidgetKit.framework in Frameworks */,
 				A1WID0010000000000000010 /* SwiftUI.framework in Frameworks */,
 				A1WID0010000000000000011 /* AppIntents.framework in Frameworks */,
+				A1WID0010000000000000015 /* EventKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,6 +128,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1TST0010000000000000008 /* AppIntents.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,6 +152,7 @@
 			children = (
 				A1APP0010000000000000101 /* DesktopCalendarApp.swift */,
 				A1APP0010000000000000102 /* ContentView.swift */,
+				A1APP0010000000000000104 /* CalendarAccess.swift */,
 				A1APP0010000000000000103 /* DesktopCalendar.entitlements */,
 			);
 			path = App;
@@ -151,6 +177,10 @@
 				A1CAL0010000000000000101 /* MonthGrid.swift */,
 				A1CAL0010000000000000102 /* MonthBrowsing.swift */,
 				A1CAL0010000000000000103 /* MonthBrowseStore.swift */,
+				A1CAL0010000000000000104 /* DayAgenda.swift */,
+				A1CAL0010000000000000105 /* DaySelectionStore.swift */,
+				A1CAL0010000000000000106 /* EventKitAgendaLoader.swift */,
+				A1CAL0010000000000000107 /* AgendaSnapshotStore.swift */,
 			);
 			path = Calendar;
 			sourceTree = "<group>";
@@ -169,6 +199,7 @@
 				A1APP0010000000000000301 /* WidgetKit.framework */,
 				A1APP0010000000000000302 /* SwiftUI.framework */,
 				A1APP0010000000000000303 /* AppIntents.framework */,
+				A1APP0010000000000000304 /* EventKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -285,9 +316,14 @@
 			files = (
 				A1APP0010000000000000001 /* DesktopCalendarApp.swift in Sources */,
 				A1APP0010000000000000002 /* ContentView.swift in Sources */,
+				A1APP0010000000000000010 /* CalendarAccess.swift in Sources */,
 				A1APP0010000000000000003 /* MonthGrid.swift in Sources */,
 				A1APP0010000000000000004 /* MonthBrowsing.swift in Sources */,
 				A1APP0010000000000000005 /* MonthBrowseStore.swift in Sources */,
+				A1APP0010000000000000011 /* DayAgenda.swift in Sources */,
+				A1APP0010000000000000012 /* DaySelectionStore.swift in Sources */,
+				A1APP0010000000000000013 /* EventKitAgendaLoader.swift in Sources */,
+				A1APP0010000000000000015 /* AgendaSnapshotStore.swift in Sources */,
 				A1APP0010000000000000006 /* MonthNavigation.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -303,6 +339,10 @@
 				A1WID0010000000000000005 /* MonthGrid.swift in Sources */,
 				A1WID0010000000000000006 /* MonthBrowsing.swift in Sources */,
 				A1WID0010000000000000007 /* MonthBrowseStore.swift in Sources */,
+				A1WID0010000000000000012 /* DayAgenda.swift in Sources */,
+				A1WID0010000000000000013 /* DaySelectionStore.swift in Sources */,
+				A1WID0010000000000000014 /* EventKitAgendaLoader.swift in Sources */,
+				A1WID0010000000000000016 /* AgendaSnapshotStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -314,6 +354,10 @@
 				A1TST0010000000000000002 /* MonthGrid.swift in Sources */,
 				A1TST0010000000000000003 /* MonthBrowsing.swift in Sources */,
 				A1TST0010000000000000004 /* MonthBrowseStore.swift in Sources */,
+				A1TST0010000000000000005 /* DayAgenda.swift in Sources */,
+				A1TST0010000000000000009 /* AgendaSnapshotStore.swift in Sources */,
+				A1TST0010000000000000006 /* DaySelectionStore.swift in Sources */,
+				A1TST0010000000000000007 /* MonthNavigation.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -376,7 +420,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "桌面月历";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "桌面月历需要读取日历，以便在小组件中显示日程圆点和当天内容。";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "桌面月历需要读取提醒事项，以便在小组件中显示到期提醒。";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -402,7 +448,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "桌面月历";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "桌面月历需要读取日历，以便在小组件中显示日程圆点和当天内容。";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "桌面月历需要读取提醒事项，以便在小组件中显示到期提醒。";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -427,6 +475,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "桌面月历";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "桌面月历需要读取日历，以便在小组件中显示日程圆点和当天内容。";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "桌面月历需要读取提醒事项，以便在小组件中显示到期提醒。";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -436,6 +486,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.gauhar.DesktopCalendar.MonthWidget;
 				PRODUCT_NAME = MonthWidget;
 				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) WIDGET_EXTENSION";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Debug;
@@ -452,6 +503,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "桌面月历";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "桌面月历需要读取日历，以便在小组件中显示日程圆点和当天内容。";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "桌面月历需要读取提醒事项，以便在小组件中显示到期提醒。";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -461,6 +514,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.gauhar.DesktopCalendar.MonthWidget;
 				PRODUCT_NAME = MonthWidget;
 				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) WIDGET_EXTENSION";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;

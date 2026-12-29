@@ -42,6 +42,19 @@ enum DesktopMonthCalendar {
         return CivilDate(year: parts.year ?? 1, month: parts.month ?? 1, day: parts.day ?? 1)
     }
 
+    static func startOfDay(on civil: CivilDate, calendar: Calendar) -> Date? {
+        var parts = DateComponents()
+        parts.calendar = calendar
+        parts.timeZone = calendar.timeZone
+        parts.year = civil.year
+        parts.month = civil.month
+        parts.day = civil.day
+        guard let date = calendar.date(from: parts) else {
+            return nil
+        }
+        return calendar.startOfDay(for: date)
+    }
+
     static func shift(_ month: BrowsedMonth, by delta: Int, calendar: Calendar) -> BrowsedMonth {
         guard
             let start = noon(on: CivilDate(year: month.year, month: month.month, day: 1), calendar: calendar),
